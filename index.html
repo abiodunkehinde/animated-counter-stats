@@ -1,0 +1,32 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>Counter Stats</title>
+  <style>
+    body { background: #1e272e; color: white; height: 100vh; display: flex; justify-content: center; align-items: center; margin: 0; }
+    .stats { display: flex; gap: 50px; }
+    .stat { text-align: center; }
+    .number { font-size: 3em; font-weight: bold; }
+  </style>
+</head>
+<body>
+  <div class="stats">
+    <div class="stat"><div class="number" data-target="150">0</div><p>Projects</p></div>
+    <div class="stat"><div class="number" data-target="50">0</div><p>Clients</p></div>
+    <div class="stat"><div class="number" data-target="5">0</div><p>Awards</p></div>
+  </div>
+  <script>
+    document.querySelectorAll('.number').forEach(num => {
+      const target = +num.getAttribute('data-target');
+      const increment = target / 100;
+      let current = 0;
+      const timer = setInterval(() => {
+        current += increment;
+        if(current >= target) { num.textContent = target; clearInterval(timer); }
+        else num.textContent = Math.ceil(current);
+      }, 20);
+    });
+  </script>
+</body>
+</html>
